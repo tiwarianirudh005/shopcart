@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopCart</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__brand" href="../" aria-label="Back to portfolio projects">
+          <span class="nav__mark">SC</span>
+          <span>ShopCart</span>
+        </a>
+        <div class="nav__actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <span aria-hidden="true">T</span>
+          </button>
+          <button class="cart-button" id="cartOpen" type="button" aria-label="Open cart">
+            <span class="cart-button__icon" aria-hidden="true">Bag</span>
+            <span>Cart</span>
+            <span class="cart-button__count" id="cartCount">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Fresh picks, sensible prices</p>
+          <h1>Shop smarter with a storefront that stays fast on every screen.</h1>
+          <p class="hero__copy">
+            Browse curated products, compare categories, and move from discovery to checkout without losing context.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#products">Shop products</a>
+            <button class="button button--ghost" id="dealFilter" type="button">View best deals</button>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="showcase-card showcase-card--main">
+            <span>Limited drop</span>
+            <strong>Urban Utility Jacket</strong>
+            <small>$56.99</small>
+          </div>
+          <div class="showcase-card showcase-card--small">
+            <span>4.8 rating</span>
+            <strong>Fast checkout</strong>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Product tools">
+        <label class="search">
+          <span class="search__icon" aria-hidden="true">/</span>
+          <span class="sr-only">Search products</span>
+          <input id="searchInput" type="search" placeholder="Search jackets, jewelry, tech..." autocomplete="off" />
+        </label>
+
+        <div class="toolbar__controls">
+          <label class="select-field">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating-desc">Top rated</option>
+            </select>
+          </label>
+
+          <label class="range-field">
+            <span>Max $<output id="priceOutput">999</output></span>
+            <input id="priceRange" type="range" min="10" max="999" value="999" />
+          </label>
+        </div>
+      </section>
+
+      <section class="category-strip" id="categoryStrip" aria-label="Product categories"></section>
+
+      <section class="summary" id="products">
+        <div>
+          <p class="summary__label">Catalog</p>
+          <h2 id="resultTitle">Featured products</h2>
+        </div>
+        <p class="summary__count" id="resultCount" aria-live="polite">Loading products...</p>
+      </section>
+
+      <section class="product-grid" id="productGrid" aria-live="polite"></section>
+      <section class="empty-state" id="emptyState" hidden>
+        <h2>No matching products</h2>
+        <p>Try another category, clear search, or raise the price range.</p>
+        <button class="button button--primary" id="resetFilters" type="button">Reset filters</button>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+      <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-drawer__header">
+          <div>
+            <p class="summary__label">Checkout</p>
+            <h2 id="cartTitle">Your cart</h2>
+          </div>
+          <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart">x</button>
+        </div>
+        <div class="cart-drawer__items" id="cartItems"></div>
+        <div class="cart-drawer__footer">
+          <div class="totals">
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">$0.00</strong>
+          </div>
+          <div class="totals totals--muted">
+            <span>Shipping</span>
+            <span id="shippingCost">Free</span>
+          </div>
+          <button class="button button--primary button--full" id="checkoutButton" type="button">Checkout securely</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
